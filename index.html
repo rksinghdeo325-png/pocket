@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Pocket — Expense Tracker</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">₹</span><span>pocket<span class="brand-dot">.</span><small>EXPENSE TRACKER</small></span></a>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-view="transactions"><span>↕</span> Transactions</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="food-buddy" aria-label="Animated food illustration">
+          <div class="steam">〰 〰</div><div class="bowl">🍜</div>
+          <span>Track it. Save it.</span>
+        </div>
+        <p class="side-note">Your money, in focus.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="todayLabel">YOUR MONEY OVERVIEW</p><h1 id="pageTitle">Dashboard</h1></div>
+        <button class="primary-btn" id="addExpenseTop"><span>＋</span> Add expense</button>
+      </header>
+
+      <section id="dashboardView" class="view">
+        <div class="filter-row">
+          <div><label for="fromDate">FROM</label><input type="date" id="fromDate"></div>
+          <div><label for="toDate">TO</label><input type="date" id="toDate"></div>
+          <button class="soft-btn" id="thisMonth">This month</button>
+          <button class="soft-btn" id="allTime">All time</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card total-card"><div class="stat-top"><span>Total expenses</span><span class="stat-icon">₹</span></div><strong id="totalSpend">₹0</strong><small id="periodCaption">Selected period</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Transactions</span><span class="stat-icon">↕</span></div><strong id="transactionCount">0</strong><small>Entries recorded</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Daily average</span><span class="stat-icon">◷</span></div><strong id="dailyAverage">₹0</strong><small>Based on selected dates</small></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel category-panel"><div class="panel-heading"><div><p class="eyebrow">WHERE IT GOES</p><h2>Spending by category</h2></div><span class="panel-chip">Overview</span></div><div id="categoryBreakdown" class="category-list"><div class="empty">No expenses in this period yet.</div></div></article>
+          <article class="panel recent-panel"><div class="panel-heading"><div><p class="eyebrow">LATEST ACTIVITY</p><h2>Recent expenses</h2></div><button class="text-btn" id="seeAll">See all →</button></div><div id="recentList" class="recent-list"><div class="empty">Your latest entries will appear here.</div></div></article>
+        </div>
+      </section>
+
+      <section id="transactionsView" class="view hidden">
+        <div class="panel transaction-panel"><div class="panel-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2>All transactions</h2></div><span class="panel-chip" id="allCount">0 entries</span></div><div id="allTransactions" class="transaction-list"></div></div>
+      </section>
+
+      <section id="settingsView" class="view hidden">
+        <div class="settings-grid">
+          <article class="panel settings-panel"><p class="eyebrow">PERSONALISE</p><h2>Appearance</h2><p class="muted">Choose an accent colour for your dashboard.</p><div class="swatches" id="swatches"></div><label class="field-label" for="customColor">Custom colour</label><input type="color" id="customColor" value="#6c63ff"><div class="toggle-row"><div><b>Dark mode</b><small>Switch between dark and light appearance</small></div><label class="switch"><input id="darkMode" type="checkbox" checked><span></span></label></div></article>
+          <article class="panel settings-panel"><p class="eyebrow">YOUR LISTS</p><h2>Manage categories</h2><p class="muted">Add categories that match your spending.</p><form id="categoryForm" class="inline-form"><input id="newCategory" placeholder="e.g. Travel" maxlength="24" required><button class="primary-btn">Add</button></form><div id="categorySettings" class="manage-list"></div><div class="divider"></div><h2>Payment modes</h2><p class="muted">Add or remove the ways you pay.</p><form id="paymentForm" class="inline-form"><input id="newPayment" placeholder="e.g. UPI" maxlength="24" required><button class="primary-btn">Add</button></form><div id="paymentSettings" class="manage-list"></div></article>
+          <article class="panel settings-panel data-panel"><p class="eyebrow">YOUR DATA</p><h2>Backup & privacy</h2><p class="muted">Entries are stored in this browser on this device. Export a backup before clearing browser data.</p><div class="button-row"><button class="soft-btn" id="exportCsv">Export CSV</button><button class="soft-btn" id="backupJson">Download backup</button><label class="soft-btn upload-btn">Import backup<input type="file" id="importJson" accept=".json,application/json" hidden></label></div><button class="danger-btn" id="clearData">Delete all expense entries</button></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="expenseModal">
+    <form class="modal" id="expenseForm">
+      <div class="modal-head"><div><p class="eyebrow">NEW ENTRY</p><h2>Add an expense</h2></div><button type="button" class="close-btn" id="closeModal">×</button></div>
+      <label class="field-label" for="amount">Amount (₹)</label><div class="amount-input"><span>₹</span><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+      <div class="form-two"><div><label class="field-label" for="expenseDate">Date</label><input id="expenseDate" type="date" required></div><div><label class="field-label" for="category">Category</label><select id="category" required></select></div></div>
+      <div class="form-two"><div><label class="field-label" for="payment">Payment mode</label><select id="payment" required></select></div><div><label class="field-label" for="note">Note (optional)</label><input id="note" maxlength="80" placeholder="What was it for?"></div></div>
+      <button class="primary-btn save-btn" type="submit">Save expense</button>
+    </form>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
